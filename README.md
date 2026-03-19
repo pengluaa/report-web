@@ -10,19 +10,19 @@
 
 ## 实例参数
 
-| 参数           | 类型       | 是否必填 | 描述                                                 | 示例值                         |
-| -------------- | ---------- | -------- | ---------------------------------------------------- | ------------------------------ |
-| appKey         | String     | 是       | 大数据分配给项目的key                                | c8bd592c0ce7a1en               |
-| exposeProp     | String     | 是       | 需要曝光的属性                                       | exposure-baz                   |
-| exposeArea     | Number     | 否       | 曝光面积，默认值50                                   | 50                             |
-| exposeTime     | Number     | 否       | 曝光多久上报，默认500，单位ms                        | 500                            |
-| exposeClick    | Boolean    | 否       | 是否上报曝光区域点击事件,默认true                    | true                           |
-| debug          | Boolean    | 否       | 是否开启debug，debug模式不进行上报，在控制台输出结果 | false                          |
-| env            | String     | 否       | 上报环境，默认dev（正式为product）                   | dev                            |
-| silent         | String     | 否       | 沉默模式不会自动上报页面事件                         | false                          |
-| shouldDeviceId | Boolean    | 否       | 是否需要获取设备id                                   | false                          |
-| reportUrl      | String     | 否       | 自定义上报地址                                       | http://120.205.22.111:9797/api |
-| transformData  | Function[] | 否       | 数据上报数据转换                                     | 略                             |
+| 参数           | 类型       | 是否必填 | 描述                                                 | 示例值               |
+| -------------- | ---------- | -------- | ---------------------------------------------------- | -------------------- |
+| appKey         | String     | 是       | 大数据分配给项目的key                                | c8bd592c0ce7a1en     |
+| exposeProp     | String     | 是       | 需要曝光的属性                                       | exposure-baz         |
+| exposeArea     | Number     | 否       | 曝光面积，默认值50                                   | 50                   |
+| exposeTime     | Number     | 否       | 曝光多久上报，默认500，单位ms                        | 500                  |
+| exposeClick    | Boolean    | 否       | 是否上报曝光区域点击事件,默认true                    | true                 |
+| debug          | Boolean    | 否       | 是否开启debug，debug模式不进行上报，在控制台输出结果 | false                |
+| env            | String     | 否       | 上报环境，默认dev（正式为product）                   | dev                  |
+| silent         | String     | 否       | 沉默模式不会自动上报页面事件                         | false                |
+| shouldDeviceId | Boolean    | 否       | 是否需要获取设备id                                   | false                |
+| reportUrl      | String     | 否       | 自定义上报地址                                       | http://127.0.0.1/api |
+| transformData  | Function[] | 否       | 数据上报数据转换                                     | 略                   |
 
 示例
 
