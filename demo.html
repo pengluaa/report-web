@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>report demo</title>
+</head>
+<script src="./dist/bazReport.min.js"></script>
+
+<body>
+  <p>
+    <a href="./exposure.html">exposure html</a>
+  </p>
+  <button onclick="handleClick()">click me</button>
+  <button onclick="mockError()">mock rrror</button>
+  <button onclick="mockPageStart()">mock page start</button>
+  <button onclick="mockPageShow()">mock page show</button>
+  <button onclick="mockPageEnd()">mock page end</button>
+  <button onclick="mockNewPage()">mock new page</button>
+  <button onclick="mockEnter()">mock enter</button>
+  <button onclick="mockLeave()">mock leave</button>
+  <button onclick="hashChange()">hash change</button>
+  <button onclick="pushHistory()">push history</button>
+  <button onclick="goBack()">go back</button>
+</body>
+<script>
+  window.addEventListener("bazReportReady", function (e) {
+    console.log("reportReady");
+  });
+  const handleTransform = [
+    function (datas) {
+      datas.dataMap.testTransform1 = 'testTransform1';
+      return datas;
+    },
+    function (datas) {
+      datas.dataMap.testTransform2 = 'testTransform2';
+      return datas;
+    }
+  ];
+  const report = new BazReport({
+    appKey: "b8bd592c0ce7a1c7",
+    env: "test",
+    silent: false,
+    debug: true,
+    transformData: handleTransform
+  });
+  window.addEventListener("load", function () {
+    fetch("/win_load")
+  });
+  window.addEventListener("beforeunload", function () {
+    fetch("/win_beforeunload")
+  });
+  document.addEventListener("beforeunload", function () {
+    fetch("/doc_beforeunload")
+  });
+  document.addEventListener("visibilitychange", function () {
+    fetch("/doc_visibilitychange")
+  });
+  report.on("report", function (res) {
+    console.log("report", res);
+  })
+  // 设置common info
+  report.setCommonInfo({
+    network: "4g",
+    clientVersion: "8.4",
+    appChannel: "",
+  });
+  report.setCommonInfo({
+    network: "4g",
+    clientVersion: "8.4",
+    appChannel: "app",
+  });
+
+  const page1 = {
+    pageId: "page1",
+  };
+
+  function handleClick(e) {
+    report.click({
+      targetId: "test targetId",
+      targetName: "test targetName",
+    });
+  }
+
+  function mockError() {
+    report.error({
+      errorType: "mock error",
+      errorCode: "500",
+      errorDesc: "mock errorDesc",
+      error_class_1: "mock error_class_1",
+      error_class_2: "mock error_class_2",
+      responseTime: '300',
+      interfaceParas: 'mock interfaceParas',
+      eventMap: {
+        testEvent: 'test event',
+        errorCode: '501'
+      },
+      dataMap: {
+        testData: 'test data',
+        error_class_1: 'mock map error_class_1'
+      },
+    });
+  }
+
+  function randomString() {
+    return Math.random().toString(32).slice(2);
+  }
+
+  function mockPageStart() {
+    report.pageStart(page1);
+  }
+
+  function mockPageShow() {
+    report.pageShow(page1);
+  }
+
+  function mockPageEnd() {
+    report.pageEnd(page1.pageId);
+  }
+
+  function mockNewPage() {
+    location.hash = Math.random().toString(32).slice(2);
+    setTimeout(() => {
+      report.pageStart({
+        pageId: 'pagee-' + randomString()
+      });
+    }, 100);
+  }
+
+  function mockEnter() {
+    report.enter();
+  }
+
+  function mockLeave() {
+    report.leave();
+  }
+
+  function hashChange() {
+    location.hash = Math.random().toString(16).slice("2")
+  }
+
+  function pushHistory() {
+    window.history.pushState(null, null, document.URL);
+  }
+
+  function goBack() {
+    history.back();
+  }
+</script>
+
+</html>
